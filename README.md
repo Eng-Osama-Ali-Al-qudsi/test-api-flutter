@@ -49,6 +49,37 @@ For Hive on Web, the setup script is not needed. For a public HTTPS Web build, c
 - Connection diagnostics, current database engine, server URL, explicit HTTP warning, and app version. Server-provided error text can remain in its original language.
 - Name validation follows the documented 100-character category schema. The original offline data model, cache names and account scope are retained.
 
+<!-- BEGIN WEEK7 SCREEN GALLERY -->
+
+## Application screenshots | صور التطبيق
+
+Real Android screenshots of Category Workspace Professional v3.0.0, demonstrating the implemented interface in both languages and themes. Personal email addresses have been masked for public documentation.
+
+<table>
+  <tr>
+    <td align="center" width="33%"><a href="docs/screenshots/01-login-dark-en.jpg"><img src="docs/screenshots/01-login-dark-en.jpg" width="220" alt="English sign-in screen in dark mode"></a><br><b>01 · Sign in</b><br>English · Dark mode</td>
+    <td align="center" width="33%"><a href="docs/screenshots/02-settings-dark-ar.jpg"><img src="docs/screenshots/02-settings-dark-ar.jpg" width="220" alt="Arabic settings screen in dark mode"></a><br><b>02 · Settings</b><br>Arabic · RTL · Dark mode</td>
+    <td align="center" width="33%"><a href="docs/screenshots/03-workspace-light-ar.jpg"><img src="docs/screenshots/03-workspace-light-ar.jpg" width="220" alt="Arabic categories dashboard in light mode"></a><br><b>03 · Workspace</b><br>Arabic · RTL · Light mode</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/04-logout-confirmation-ar.jpg"><img src="docs/screenshots/04-logout-confirmation-ar.jpg" width="220" alt="Arabic sign-out confirmation dialog"></a><br><b>04 · Sign-out confirmation</b><br>Session and local cache notice</td>
+    <td align="center"><a href="docs/screenshots/05-dual-delete-ar.jpg"><img src="docs/screenshots/05-dual-delete-ar.jpg" width="220" alt="Arabic dialog for local-only or permanent category deletion"></a><br><b>05 · Dual deletion</b><br>Local-only or permanent removal</td>
+    <td align="center"><b>Screen documentation</b><br><a href="docs/SCREENS.md">Full screen guide / دليل الشاشات</a></td>
+  </tr>
+</table>
+
+| Screen | Purpose |
+| --- | --- |
+| Sign in | Authenticate against the classroom API and access the category workspace. |
+| Settings | Change language and theme; inspect the storage engine and server reachability. |
+| Workspace | View categories, synchronization counters, search and status filters. |
+| Sign-out confirmation | Confirm ending the session while retaining the account-scoped local cache. |
+| Dual deletion | Choose local-only removal or a queued permanent server deletion. |
+
+The workspace screenshot shows three visible, synchronized categories and zero pending or deleting records at capture time. These screenshots document the running interface; they do not by themselves establish successful offline recovery, rollback, or both storage engines' end-to-end behavior.
+
+<!-- END WEEK7 SCREEN GALLERY -->
+
 ## Toggle storage
 
 `lib/main.dart`:
