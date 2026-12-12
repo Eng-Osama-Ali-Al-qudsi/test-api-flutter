@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:get/get.dart';
 import 'package:test_api_flutter/main.dart';
+import 'support/memory_store.dart';
+import 'support/memory_category_source.dart';
+import 'package:test_api_flutter/core/services/network_service.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('guest sees login and validation, and can open register', (
+    tester,
+  ) async {
+    Get.testMode = true;
+    await tester.pumpWidget(
+      TestApiApp(
+        store: MemoryStore(),
+        local: MemoryCategorySource(),
+        network: NetworkService(monitor: false),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back.'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+    await tester.ensureVisible(find.text('New here? Create an account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New here? Create an account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create your account'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
+    Get.reset();
+    Get.testMode = false;
   });
 }

@@ -43,3 +43,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Week 7: environment secrets and generated files
+.env
+.env.*
+*.jks
+*.keystore
+android/key.properties
+android/local.properties
+android/.kotlin/
+*.download

@@ -1,11 +1,11 @@
 {
-    "name": "test_api_flutter",
-    "short_name": "test_api_flutter",
+    "name": "Test API Flutter",
+    "short_name": "Test API Flutter",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Week 6 Web API integration",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
